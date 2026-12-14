@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Kho game web</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #f7ece4;
+      background: radial-gradient(120% 80% at 50% 0%, #3a2229 0%, #161114 55%, #0e0b0d 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px 56px;
+    }
+    header { text-align: center; max-width: 640px; }
+    h1 { margin: 0 0 10px; font-size: clamp(26px, 5vw, 40px); letter-spacing: -0.02em; }
+    header p { margin: 0; color: #bda9a0; }
+    .grid {
+      display: grid;
+      gap: 20px;
+      width: min(920px, 100%);
+      margin-top: 36px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      background: #201719;
+      border: 1px solid #4a3339;
+      border-radius: 18px;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .card:hover, .card:focus-visible {
+      transform: translateY(-4px);
+      border-color: #d98f7a;
+      box-shadow: 0 14px 34px #0008;
+      outline: none;
+    }
+    .thumb {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      object-fit: cover;
+      background: #2c1f22;
+      image-rendering: auto;
+    }
+    .body { padding: 18px 20px 22px; }
+    .body h2 { margin: 0 0 6px; font-size: 21px; }
+    .body p { margin: 0 0 14px; color: #c6b1a8; font-size: 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #33242a;
+      color: #e7c7ba;
+      border: 1px solid #54383f;
+    }
+    .play { margin-top: 16px; font-weight: 650; color: #ffb99f; }
+    footer { margin-top: 44px; font-size: 13px; color: #8d7a75; text-align: center; max-width: 640px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Kho game web</h1>
+    <p>Chọn một game để chơi ngay trên trình duyệt — không cần cài đặt.</p>
+  </header>
+
+  <main class="grid">
+    <a class="card" href="deepfry/">
+      <img class="thumb" src="deepfry/index.png" alt="" width="640" height="360" loading="lazy">
+      <div class="body">
+        <h2>DeepFry</h2>
+        <p>Chiên ngập dầu nguyên liệu theo đơn, phục vụ khách trong quán ăn nhỏ.</p>
+        <div class="tags"><span class="tag">Nấu ăn</span><span class="tag">Godot</span><span class="tag">Đa luồng</span></div>
+        <div class="play">Chơi ngay →</div>
+      </div>
+    </a>
+
+    <a class="card" href="burger/">
+      <img class="thumb" src="burger/index.png" alt="" width="640" height="360" loading="lazy">
+      <div class="body">
+        <h2>Burger</h2>
+        <p>Làm burger theo yêu cầu, xếp lớp nguyên liệu và hoàn thành đơn hàng.</p>
+        <div class="tags"><span class="tag">Nấu ăn</span><span class="tag">Godot</span><span class="tag">Chạy nhẹ</span></div>
+        <div class="play">Chơi ngay →</div>
+      </div>
+    </a>
+  </main>
+
+  <footer>
+    Cả hai game đều được xuất từ Godot sang Web. Lần đầu tải có thể mất vài chục giây tùy tốc độ mạng.
+  </footer>
+</body>
+</html>
